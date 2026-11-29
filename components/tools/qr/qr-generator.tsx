@@ -6,6 +6,7 @@ import { QR_PAYLOADS, buildQrPayload, batchPayloads, type QrPayloadKind, type Qr
 import { DEFAULT_QR_DESIGN, QR_PALETTES, designContrast, type QrDesign } from '@/lib/tools/qr/design'
 import { downloadQrBlob, qrExportBlob, readQrImage, renderQr, type QrArtwork, type QrExportFormat } from '@/lib/tools/qr/render'
 import styles from './qr-generator.module.css'
+import { recordToolDownload } from '@/lib/catalog-metrics'
 
 type Preview = { key: string; artwork: QrArtwork; image: string }
 const templates: Array<{ name: string; changes: Partial<QrDesign> }> = [
@@ -29,7 +30,7 @@ function ContentField({ field, value, onChange }: { field: QrField; value: strin
   </label>
 }
 
-export function QrGenerator() {
+export function QrGenerator({ itemId }: { itemId: string }) {
   const [kind, setKind] = useState<QrPayloadKind>('url')
   const [inputs, setInputs] = useState<Partial<Record<QrPayloadKind, Record<string, string>>>>({})
   const [design, setDesign] = useState<QrDesign>({ ...DEFAULT_QR_DESIGN })
@@ -103,6 +104,7 @@ export function QrGenerator() {
         const { zipSync } = await import('fflate')
         const zipped = zipSync(files, { level: 1 })
         downloadQrBlob(new Blob([new Uint8Array(zipped)], { type: 'application/zip' }), 'pixinium-qr-codes.zip')
+        void recordToolDownload(itemId)
         setNotice(`${lines.length} scan-checked QR codes downloaded.`)
       } else {
         const artwork = await renderQr(content.payload, design, size)
@@ -114,6 +116,7 @@ export function QrGenerator() {
           await navigator.share({ files: [file], title: 'QR code' }); setNotice('QR code shared.')
         } else {
           downloadQrBlob(blob, name); setNotice(share ? 'Sharing is unavailable in this browser. Your QR image was downloaded instead.' : 'Your scan-checked QR code is ready.')
+          void recordToolDownload(itemId)
         }
       }
     } catch (e) {
