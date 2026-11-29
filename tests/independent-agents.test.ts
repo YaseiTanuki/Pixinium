@@ -151,6 +151,7 @@ test('draft brokers reject other owners, missing scopes, revoked keys, disallowe
 async function fixture(limits: { bytes?: number; jobs?: number; concurrent?: number } = {}) {
   const db = new PGlite()
   await migrate({ query: async (sql, values) => values ? db.query(sql, values) : (await db.exec(sql)).at(-1) })
+  await db.exec("DELETE FROM catalog.items WHERE metadata->>'tool_key' IS NOT NULL")
   const categories = (await db.query<{ id: string; slug: string }>('SELECT id::text,slug FROM catalog.categories ORDER BY id')).rows
   const category = categories[0].id
   const otherCategory = categories[1].id

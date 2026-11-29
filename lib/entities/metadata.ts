@@ -1,11 +1,13 @@
 import { CONTENT_SCHEMAS } from '../content-types'
 import { z } from 'zod'
+import { isToolKey } from '../tools/registry'
 
 const positiveInteger = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const nonnegativeInteger = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
 
 export const metadataSchemas = {
   'generic.v1': z.strictObject({}),
+  [CONTENT_SCHEMAS.tool]: z.strictObject({ tool_key: z.string().refine(isToolKey, 'Choose a registered tool.') }),
   [CONTENT_SCHEMAS.asset]: z.strictObject({}),
   // Image dimensions/formats live on assets; display facts are derived from them.
   [CONTENT_SCHEMAS.image]: z.strictObject({}),

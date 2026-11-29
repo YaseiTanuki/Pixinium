@@ -17,7 +17,8 @@ import { GameTagsField } from './game-tags-field'
 
 type Props = { categories: Pick<Category, 'id' | 'name' | 'metadataSchemaKey'>[]; ready: boolean; downloadProviders: DownloadProvider[] }
 
-export function AdminUploadForm({ categories, ready, downloadProviders }: Props) {
+export function AdminUploadForm({ categories: allCategories, ready, downloadProviders }: Props) {
+  const categories = allCategories.filter(category => category.metadataSchemaKey !== CONTENT_SCHEMAS.tool)
   const router = useRouter()
   const formRef = useRef<HTMLFormElement>(null)
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '')

@@ -14,6 +14,7 @@ import { MusicDetail } from './variants/music-detail'
 import { GameDetail } from './variants/game-detail'
 import { AssetDetail } from './variants/asset-detail'
 import { AssetPackPreview } from './variants/asset-pack-preview'
+import { ToolDetail } from './variants/tool-detail'
 
 interface ItemDetailProps {
   item: CatalogDetail
@@ -25,6 +26,7 @@ const detailVariants = {
   music: MusicDetail,
   game: GameDetail,
   asset: AssetDetail,
+  tool: ToolDetail,
 } satisfies Record<ContentKind, ComponentType<{ item: CatalogDetail }>>
 
 // Resolve by the persisted schema so renamed category slugs keep their behavior.
@@ -48,7 +50,7 @@ export default function ItemDetail({ item, related }: ItemDetailProps) {
           <span aria-current="page">{item.item.title}</span>
         </nav>
 
-        <div className="detail-hero">
+        <div className={`detail-hero${contentKind(item.category.metadataSchemaKey) === 'tool' ? ' detail-hero-tool' : ''}`}>
           <DetailMedia key={item.item.id} item={item} />
           <ItemInformation item={item} />
         </div>

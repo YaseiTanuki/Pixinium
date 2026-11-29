@@ -57,6 +57,7 @@ export async function updateContentForActor(account: ContentActor | null, input:
       if (sourceError) return { error: sourceError }
     }
     const schemaKey = String(current.metadata_schema_key)
+    if (schemaKey === CONTENT_SCHEMAS.tool && (value.attachments?.length || value.downloadSources?.length)) return { error: 'Tool files and downloads are managed by their registered implementation.' }
     let files: Parameters<typeof updateContentStatements>[0]['files']
     if (value.attachments?.length) {
       const existing = current.files as EditableContent['files']
