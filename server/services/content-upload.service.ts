@@ -87,6 +87,7 @@ export async function createContentForActor(account: ContentActor | null, input:
       : await sql!`SELECT slug, metadata_schema_key FROM catalog.categories WHERE id = ${value.categoryId}::bigint AND is_active`
     if (!categories[0]) return { error: 'Choose an active category.' }
     const schemaKey = String(categories[0].metadata_schema_key)
+    if (schemaKey === CONTENT_SCHEMAS.tool) return { error: 'Tools are registered in code before they can be added to the catalog.' }
     const isMusic = schemaKey === CONTENT_SCHEMAS.music
     const isAssetPack = schemaKey === CONTENT_SCHEMAS.asset
     const fileError = validateContentFiles(schemaKey, value.attachments)

@@ -38,8 +38,9 @@ schema and saves restricted login credentials to an ignored
 
 Initialization refuses existing `catalog`/`automation` schemas, an app migration
 ledger/legacy archive or colliding app roles. It is transactional and preserves
-Supabase Auth/Storage schemas. Reference data has four categories and three
-download sources; user/content/job tables start empty.
+Supabase Auth/Storage schemas. Reference data has five categories and three
+download sources. Migration `0029_tools_qr_generator.sql` also provisions the
+registered QR tool item; user, media-content and job data start empty.
 
 If using the generated SQL in Supabase SQL Editor instead, it creates NOLOGIN app
 roles; securely provision their login credentials separately. Do not put the

@@ -2,10 +2,11 @@ import type { Metadata, MetadataRoute } from 'next'
 import type { CatalogDetail } from './entities/catalog'
 import { categoryHref, itemHref } from './catalog'
 import { itemSeoImage } from './item-image'
+import { CONTENT_SCHEMAS } from './content-types'
 
 export const SITE_NAME = 'Pixinium'
 export const SITE_TITLE = 'Pixinium — Mine now. Regret later.'
-export const SITE_DESCRIPTION = 'Unearth curated wallpapers, music, games and creative assets. Find something to save, enjoy and make your own.'
+export const SITE_DESCRIPTION = 'Unearth curated images, music and useful creative tools. Find something to save, enjoy and make your own.'
 
 export function siteOrigin(): URL {
   const url = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://pixinium.com')
@@ -54,8 +55,9 @@ export function breadcrumbData(entries: { name: string; path: string }[]) {
 
 export function itemStructuredData(item: CatalogDetail) {
   const image = itemSeoImage(item)
+  const isTool = item.category.metadataSchemaKey === CONTENT_SCHEMAS.tool
   return [breadcrumbData([{ name: 'Home', path: '/' }, { name: item.category.name, path: categoryHref(item.category.slug) }, { name: item.item.title, path: itemHref(item) }]),
-    { '@context': 'https://schema.org', '@type': 'CreativeWork', name: item.item.title, description: item.item.summary || item.description, url: absoluteUrl(itemHref(item)), ...(image ? { image: absoluteUrl(image.url) } : {}), keywords: item.tags.map(tag => tag.name).join(', '), isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') } },
+    { '@context': 'https://schema.org', '@type': isTool ? 'WebApplication' : 'CreativeWork', ...(isTool ? { applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}), name: item.item.title, description: item.item.summary || item.description, url: absoluteUrl(itemHref(item)), ...(image ? { image: absoluteUrl(image.url) } : {}), keywords: item.tags.map(tag => tag.name).join(', '), isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') } },
     ...(image && item.media?.some(asset => asset.role === 'download' && asset.mediaType === 'image') ? [{
       '@context': 'https://schema.org', '@type': 'ImageObject', '@id': `${absoluteUrl(itemHref(item))}#image`,
       contentUrl: absoluteUrl(image.url), url: absoluteUrl(image.url), name: item.item.title,
