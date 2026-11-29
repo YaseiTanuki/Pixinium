@@ -40,6 +40,8 @@ tools/
 !/lib/tools/**
 !/components/tools/
 !/components/tools/**
+!/app/api/tools/
+!/app/api/tools/**
 local/
 
 # Development assistants, generators and verification artifacts stay local.
