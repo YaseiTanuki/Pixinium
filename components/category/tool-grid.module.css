@@ -1,0 +1,8 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid var(--line, #ddcec1); border-radius: 18px; background: #fffcf8; color: var(--ink, #302520); transition: border-color .2s, transform .2s; }
+.card:hover { border-color: #ac343f; transform: translateY(-3px); }
+.card:focus-visible { outline: 2px solid #ac343f; outline-offset: 4px; }
+.icon { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 16px; background: #f1e9dc; color: #764534; }
+.card h2 { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 21px; font-weight: 750; }
+.card p { color: var(--muted, #776355); line-height: 1.8; font-size: 13px; }
+.open { display: flex; align-items: center; gap: 8px; padding-top: 8px; margin-top: auto; color: #ac343f; font-size: 12px; font-weight: 700; }

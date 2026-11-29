@@ -36,6 +36,10 @@ output/agent-upload
 graphify-out/
 .codex
 tools/
+!/lib/tools/
+!/lib/tools/**
+!/components/tools/
+!/components/tools/**
 local/
 
 # Development assistants, generators and verification artifacts stay local.

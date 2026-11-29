@@ -3,16 +3,18 @@ import test from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
 import { freshSupabaseSchema } from '../scripts/prepare-supabase-schema'
 
-test('fresh Supabase setup preserves Auth, seeds only references and restricts runtime roles', async t => {
+test('fresh Supabase setup preserves Auth, provisions references and the QR tool, and restricts runtime roles', async t => {
   const db = new PGlite()
   t.after(() => db.close())
   await db.exec("CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY); INSERT INTO auth.users VALUES ('00000000-0000-4000-8000-000000000001')")
   await db.exec(await freshSupabaseSchema())
   const count = async (table: string) => (await db.query<{ count: number }>(`SELECT count(*)::int AS count FROM ${table}`)).rows[0].count
   assert.equal(await count('auth.users'), 1)
-  assert.equal(await count('catalog.categories'), 4)
+  assert.equal(await count('catalog.categories'), 5)
   assert.equal(await count('catalog.download_sources'), 3)
-  for (const table of ['catalog.items', 'catalog.profiles', 'automation.agents', 'automation.jobs', 'automation.api_keys']) assert.equal(await count(table), 0)
+  assert.equal(await count('catalog.items'), 1)
+  assert.equal((await db.query<{ key: string }>("SELECT metadata->>'tool_key' AS key FROM catalog.items")).rows[0].key, 'qr-code-generator')
+  for (const table of ['catalog.profiles', 'automation.agents', 'automation.jobs', 'automation.api_keys']) assert.equal(await count(table), 0)
   await db.exec('SET ROLE pixinium_runtime')
   assert.equal((await db.query<{ total: number }>('SELECT catalog.public_collect_count(1) AS total')).rows[0].total, 0)
   await assert.rejects(db.query('UPDATE catalog.items SET no_direct_download=true'), /permission denied/)
