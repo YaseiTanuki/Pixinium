@@ -11,10 +11,11 @@ import { CollectButton } from '@/components/collect-button'
 import { ArtworkImage } from '@/components/artwork-image'
 
 export function ItemArtwork({ item, naturalSize = false }: { item: Card; naturalSize?: boolean }) {
+  const ToolIcon = categoryIcon(item.category.iconKey)
   const width = item.cover?.width && item.cover.width > 0 ? item.cover.width : 600
   const height = item.cover?.height && item.cover.height > 0 ? item.cover.height : 400
   return <div className="item-artwork" style={{ backgroundColor: item.item.accentColor, position: 'relative', aspectRatio: item.cover && naturalSize ? `${width} / ${height}` : undefined }}>
-    {item.cover ? <ArtworkImage key={item.cover.url} cover={item.cover} title={item.item.title} /> : item.category.artworkStyle === 'record' ? <div className="record-art" aria-hidden="true"><div className="record-disc"><span><Music2 size={25} /></span></div><span className="record-caption">PIXINIUM RECORDS / SIDE B</span></div> : <ImageIcon size={36} aria-label="No cover artwork" />}
+    {item.cover ? <ArtworkImage key={item.cover.url} cover={item.cover} title={item.item.title} /> : item.category.iconKey === 'wrench' ? <ToolIcon size={64} strokeWidth={1.25} aria-label={`${item.category.name} tool`} /> : item.category.artworkStyle === 'record' ? <div className="record-art" aria-hidden="true"><div className="record-disc"><span><Music2 size={25} /></span></div><span className="record-caption">PIXINIUM RECORDS / SIDE B</span></div> : <ImageIcon size={36} aria-label="No cover artwork" />}
   </div>
 }
 

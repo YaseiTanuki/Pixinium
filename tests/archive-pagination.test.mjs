@@ -11,6 +11,7 @@ test('archive pages respect the configured size, preserve filters and exclude un
   const db = new PGlite()
   try {
     await migrate({ query: (sql, values) => values ? db.query(sql, values) : db.exec(sql).then(rows => rows.at(-1)) })
+    await db.exec("DELETE FROM catalog.items WHERE metadata->>'tool_key' IS NOT NULL")
     await db.exec(`INSERT INTO catalog.items(category_id, slug, title, status, published_at)
       SELECT c.id, 'image-' || n, 'Image ' || n, 'published', now()
       FROM catalog.categories c CROSS JOIN generate_series(1, 65) n WHERE c.slug = 'images';

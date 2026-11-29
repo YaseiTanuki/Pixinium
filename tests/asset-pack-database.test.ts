@@ -10,6 +10,7 @@ test('asset-pack migration supports atomic cover/preview/ZIP persistence, visibi
   const db = new PGlite()
   try {
     await migrate({ query: async (sql, values) => values ? db.query(sql, values) : (await db.exec(sql)).at(-1) })
+    await db.exec("DELETE FROM catalog.items WHERE metadata->>'tool_key' IS NOT NULL")
     const owner = '00000000-0000-4000-8000-000000000001'
     await db.query("INSERT INTO catalog.profiles(id,role) VALUES ($1,'admin')", [owner])
     const { rows: [category] } = await db.query<{ id: string; metadata_schema_key: string }>(

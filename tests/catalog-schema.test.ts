@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
-import { migrate, type MigrationConnection } from '../scripts/migrations'
+import { migrate, readMigrations, type MigrationConnection } from '../scripts/migrations'
 import { results } from './fixtures/legacy-archive'
 import { parseCategoryMetadata } from '../lib/entities/metadata'
 import { updateItemMetadata } from '../server/services/catalog-metadata'
@@ -30,8 +30,10 @@ test('catalog migration, extensibility, and runtime authorization', async (t) =>
   const db = new PGlite()
   try {
     await seedLegacy(db)
-    assert.deepEqual(await migrate(connection(db)), ['0001_archive_items.sql', '0002_catalog_entities.sql', '0003_catalog_profiles_and_validation.sql', '0004_content_uses.sql', '0005_remove_legacy_catalog.sql', '0006_browse_uses.sql', '0007_s3_assets.sql', '0008_original_and_thumbnail.sql', '0009_publish_only.sql', '0010_permanent_usernames.sql', '0011_asset_packs.sql', '0012_trim_unused_catalog_fields.sql', '0013_profile_avatar_path.sql', '0014_item_view_download_counts.sql', '0016_merge_uses_into_tags.sql', '0019_independent_agents.sql', '0020_agent_draft_review.sql', '0021_remove_stories.sql', '0022_download_sources.sql', '0023_remove_item_editorial_fields.sql', '0024_unify_agent_storage_paths.sql', '0026_public_collect_count.sql', '0027_agent_draft_edits.sql', '0028_agent_draft_images.sql'])
+    assert.deepEqual(await migrate(connection(db)), (await readMigrations()).map(m => m.name))
 
+    // QR provisioning is covered independently; keep historical backfill assertions scoped to legacy content.
+    await db.exec("DELETE FROM catalog.items WHERE metadata->>'tool_key' IS NOT NULL")
     await t.test('tag backfill and discovery preserve one item and hide archived items', async () => {
       const first = (await db.query<{ id: string }>("SELECT id::text FROM catalog.items ORDER BY id LIMIT 1")).rows[0]
       assert.equal((await db.query('SELECT * FROM catalog.item_tags it JOIN catalog.tags t ON t.id = it.tag_id WHERE it.item_id = $1 AND t.slug = $2', [first.id, 'wallpaper'])).rows.length, 1)
@@ -290,12 +292,13 @@ test('a failed backfill rolls back the complete migration, preserving original d
   }
 })
 
-test('empty database can migrate without demo seeding', async () => {
+test('empty database provisions references and the registered QR tool without demo media', async () => {
   const db = new PGlite()
   try {
     await migrate(connection(db))
-    assert.equal((await db.query('SELECT * FROM catalog.categories')).rows.length, 4)
-    assert.equal((await db.query('SELECT * FROM catalog.items')).rows.length, 0)
+    assert.equal((await db.query('SELECT * FROM catalog.categories')).rows.length, 5)
+    assert.equal((await db.query('SELECT * FROM catalog.items')).rows.length, 1)
+    assert.equal((await db.query<{ key: string }>("SELECT metadata->>'tool_key' AS key FROM catalog.items")).rows[0].key, 'qr-code-generator')
   } finally {
     await db.close()
   }

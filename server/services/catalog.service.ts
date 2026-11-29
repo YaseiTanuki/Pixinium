@@ -72,6 +72,7 @@ export async function listArchivePage(filters: { category?: string; tag?: string
 }
 
 type CatalogRow = {
+  tool_key?: string | null
   download_sources?: unknown
   collect_count: number; view_count: number; download_count: number
   item: CatalogDetail['item']; category: CatalogDetail['category']; assets: Media[]
@@ -91,6 +92,7 @@ function presentCatalogRows(rows: CatalogRow[], providers: DownloadProvider[]): 
     const facts = catalogFacts(row.metadata_schema_key, row.item.id, media, storedFacts)
     return { item: row.item, collectCount: row.collect_count, viewCount: row.view_count, downloadCount: row.download_count, category: { ...row.category, metadataSchemaKey: row.metadata_schema_key }, facts, description: row.description,
       downloadSources: resolveDownloadSources(row.download_sources, providers, media.some(asset => asset.role === 'download')),
+      toolKey: row.tool_key ?? undefined,
       tags: row.tags, media, cover: cover ? { url: cover.url, altText: cover.altText,
         focalX: cover.focalX, focalY: cover.focalY, width: cover.width, height: cover.height } : null } as CatalogDetail
   })

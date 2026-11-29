@@ -9,6 +9,8 @@ test('admin collection filters include old and archived content and preserve pag
   const db = new PGlite()
   try {
     await migrate({ query: (sql, values) => values ? db.query(sql, values) : db.exec(sql).then(rows => rows.at(-1)) })
+    // Keep the pagination fixture independent of provisioned application tools.
+    await db.exec("DELETE FROM catalog.items WHERE metadata->>'tool_key' IS NOT NULL")
     await db.exec(`INSERT INTO catalog.items(category_id, slug, title, status, created_at, published_at)
       SELECT c.id, 'admin-image-' || n, 'Image ' || n, CASE WHEN n = 1 THEN 'archived' ELSE 'published' END,
       now() - make_interval(days => n), now() FROM catalog.categories c CROSS JOIN generate_series(1, 25) n WHERE c.slug = 'images';
