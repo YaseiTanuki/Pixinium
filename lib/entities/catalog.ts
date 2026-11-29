@@ -111,6 +111,8 @@ export interface Profile {
 
 /** Presentation contracts: compose entities without exposing persistence details to components. */
 export interface CatalogCard {
+  /** Stable renderer and default artwork for a registered tool. */
+  toolKey?: string
   /** Aggregate saved collections only; no collector identities are exposed. */
   collectCount?: number
   viewCount?: number
@@ -123,8 +125,6 @@ export interface CatalogCard {
 
 export interface CatalogDetail extends CatalogCard {
   noDirectDownload?: boolean
-  /** Stable, code-owned tool renderer; independent of the editable item slug. */
-  toolKey?: string
   downloadSources?: import('../download-sources').DownloadOption[]
   category: CatalogCard['category'] & Pick<Category, 'metadataSchemaKey'>
   description: string

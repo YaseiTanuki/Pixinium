@@ -2,16 +2,15 @@
 
 import Link from '@/components/navigation-link'
 import { useRef, useState } from 'react'
-import { ArrowUpRight, Download, Eye, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { ItemArtwork } from '@/components/catalog-card'
-import { CollectButton } from '@/components/collect-button'
+import { ItemCardStats } from '@/components/item-card-stats'
 import { itemHref } from '@/lib/catalog'
 import { formatDuration } from '@/lib/media-details'
 import { playbackUrl } from '@/lib/media'
 import type { CatalogDetail } from '@/lib/entities/catalog'
 import styles from './music-list.module.css'
 
-const countFormat = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
 function MusicRow({ item, index }: { item: CatalogDetail; index: number }) {
   const track = item.media.find(asset => asset.role === 'preview' && asset.mediaType === 'audio')
@@ -59,9 +58,7 @@ function MusicRow({ item, index }: { item: CatalogDetail; index: number }) {
       <div className={styles.footer}>
         <span className={styles.status}>{playing ? 'Now playing' : `Track ${String(index + 1).padStart(2, '0')}`}</span>
         <div className={styles.stats}>
-          <span title="Views" aria-label={`${item.viewCount ?? 0} views`}><Eye size={14} aria-hidden="true" />{countFormat.format(item.viewCount ?? 0)}<span className={styles.statLabel}> views</span></span>
-          <CollectButton item={item} showCount />
-          <span title="Downloads" aria-label={`${item.downloadCount ?? 0} downloads`}><Download size={14} aria-hidden="true" />{countFormat.format(item.downloadCount ?? 0)}<span className={styles.statLabel}> downloads</span></span>
+          <ItemCardStats item={item} iconSize={14} labelClassName={styles.statLabel} />
         </div>
       </div>
     </div>
