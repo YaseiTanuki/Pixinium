@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#efe5d7"/><stop offset="1" stop-color="#dfc8c0"/></linearGradient>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" stroke="#9d7866" stroke-opacity=".12"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="15" dy="28" stdDeviation="24" flood-color="#73504b" flood-opacity=".17"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v800H0z"/><path fill="url(#grid)" d="M0 0h1200v800H0z"/>
+  <circle cx="1050" cy="76" r="250" fill="#d1b1ae" fill-opacity=".55"/><circle cx="50" cy="730" r="290" fill="#f8edda" fill-opacity=".7"/>
+  <path d="m124 274 60-82 110 24-60 82z" fill="#ac343f" fill-opacity=".65"/><rect x="968" y="590" width="120" height="120" rx="28" transform="rotate(18 968 590)" fill="#8b9d88" fill-opacity=".75"/>
+  <path d="M920 230h56m-28-28v56M215 557h40m-20-20v40" stroke="#916457" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  <g transform="rotate(-8 600 400)" filter="url(#shadow)">
+    <rect x="354" y="144" width="492" height="512" rx="34" fill="#fffcf7"/><rect x="377" y="167" width="446" height="466" rx="22" stroke="#e6d7cb" stroke-width="2"/>
+    <g transform="translate(420 212)" fill="#49332f">
+      <path fill-rule="evenodd" d="M0 0h105v105H0V0Zm18 18v69h69V18H18ZM255 0h105v105H255V0Zm18 18v69h69V18h-69ZM0 255h105v105H0V255Zm18 18v69h69v-69H18Z"/>
+      <path d="M36 36h33v33H36zm255 0h33v33h-33zM36 291h33v33H36zM129 0h24v24h-24zm48 0h24v48h-24zm24 24h24v24h-24zm-72 24h24v48h-24zm24 24h48v24h-48zm48 24h24v48h-24zm-72 24h48v24h-48zM0 129h48v24H0zm72 0h24v48H72zm-24 24h24v24H48zM0 177h24v24H0zm24 24h48v24H24zm72-24h24v48H96zm48-24h24v24h-24zm24 24h24v48h-24zm-48 48h24v48h-24zm24 24h48v24h-48zm48-24h24v48h-24zm48-96h24v24h-24zm24 24h48v24h-48zm72-24h24v48h-24zm-24 48h24v24h-24zm-72 0h24v48h-24zm24 24h48v24h-48zm72 24h24v24h-24zm-120 48h24v48h-24zm24 48h24v24h-24zm24-48h24v24h-24zm24-24h48v24h-48zm48 24h24v48h-24zm-24 48h24v24h-24zm-48 0h24v48h-24zm-96 0h24v24h-24zm24 24h24v24h-24zm48 0h24v24h-24zm96 0h48v24h-48z"/>
+    </g>
+    <rect x="500" y="588" width="200" height="8" rx="4" fill="#cbb3a3"/>
+  </g>
+  <g transform="translate(805 121) rotate(12)"><rect width="124" height="124" rx="30" fill="#ac343f"/><path d="M35 62h54M62 35v54" stroke="#fff9ee" stroke-width="11" stroke-linecap="round"/></g>
+</svg>

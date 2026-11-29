@@ -8,6 +8,7 @@ import type { CatalogDetail, Category, Asset, Tag } from '../../lib/entities/cat
 import { archiveCountQuery, archivePageQuery, archiveTagsQuery, cardsQuery, categoriesQuery } from '../repositories/catalog.queries'
 import { CATALOG_DISPLAY } from '../../lib/catalog'
 import { searchTags, searchSort, searchCategories } from '../../lib/search-filters'
+import { TOOL_DEFINITIONS, isToolKey } from '../../lib/tools/registry'
 
 function database() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required to load the catalog.')
@@ -89,6 +90,7 @@ function presentCatalogRows(rows: CatalogRow[], providers: DownloadProvider[]): 
       ...asset, url: assetUrl({ ...asset, provider, externalUrl, bucket, objectPath }),
     }))
     const cover = media.find((asset) => asset.role === 'cover')
+    const toolCover = row.tool_key && isToolKey(row.tool_key) ? TOOL_DEFINITIONS[row.tool_key].cover : null
     const storedFacts = row.facts as CatalogDetail['facts']
     const facts = catalogFacts(row.metadata_schema_key, row.item.id, media, storedFacts)
     return { item: row.item, collectCount: row.collect_count, viewCount: row.view_count, downloadCount: row.download_count, category: { ...row.category, metadataSchemaKey: row.metadata_schema_key }, facts, description: row.description,
@@ -96,7 +98,7 @@ function presentCatalogRows(rows: CatalogRow[], providers: DownloadProvider[]): 
       downloadSources: resolveDownloadSources(row.download_sources, providers, media.some(asset => asset.role === 'download'), row.no_direct_download),
       toolKey: row.tool_key ?? undefined,
       tags: row.tags, media, cover: cover ? { url: cover.url, altText: cover.altText,
-        focalX: cover.focalX, focalY: cover.focalY, width: cover.width, height: cover.height } : null } as CatalogDetail
+        focalX: cover.focalX, focalY: cover.focalY, width: cover.width, height: cover.height } : toolCover } as CatalogDetail
   })
 }
 
