@@ -38,7 +38,7 @@ jobs:
       - name: Verify games, agent uploads and storage lifecycle
         run: node --import tsx --test --test-concurrency=1 tests/independent-agents.test.ts tests/agent-drafts.test.ts tests/catalog-schema.test.ts tests/storage-paths.test.ts tests/content-delete.test.mjs tests/content.test.ts tests/content-edit.test.ts tests/content-replacement.test.ts tests/game-upload.test.ts tests/asset-pack-database.test.ts tests/asset-pack.test.ts tests/asset-seo.test.mjs tests/guest-requests.test.mjs
       - name: Verify QR tool payloads and catalog registration
-        run: node --import tsx --test --test-concurrency=1 tests/qr-tools.test.ts
+        run: node --import tsx --test --test-concurrency=1 tests/qr-tools.test.ts tests/item-metrics.test.ts tests/item-metrics-client.test.mjs
       - run: pnpm cf:build
       - name: Verify bundled site content
         run: node --import tsx --test --test-concurrency=1 tests/policies.test.ts tests/bundled-site-assets.test.ts

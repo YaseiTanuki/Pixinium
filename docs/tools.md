@@ -39,3 +39,21 @@ from GenQR's application bundle: `qr-code-styling` (MIT), `qrcode-generator`
 (MIT, transitive), `jsqr` (Apache-2.0), `jspdf` (MIT) and the existing `fflate`
 (MIT). Keep their included license notices with distributed packages. GenQR
 branding, designs and application source are not incorporated.
+
+## Artwork and metrics
+
+Registered tool artwork is provided by the tool registry and reused on catalog,
+search, saved cards and social metadata; an uploaded cover takes precedence.
+
+Migration `0030_tool_download_metrics.sql` adds download receipts and a narrow
+database broker for browser-generated tool exports. Download counts represent
+successful export/download actions; a batch ZIP counts once, and native sharing
+alone does not count as a download. Previewing, editing, failed exports and
+cancelled batches do not increment downloads. View and collection counting keep
+their existing behavior.
+
+The event endpoint receives only the item ID and a random action token. Database
+receipts deduplicate retries and are retained for 30 days with bounded cleanup.
+No QR content, uploaded image, account ID or IP is stored in receipts. Clients
+cannot read receipt rows or update totals through the broker for an archived,
+inactive or non-tool item. Existing historical counters are preserved.
