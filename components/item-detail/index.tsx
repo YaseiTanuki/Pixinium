@@ -52,7 +52,7 @@ export default function ItemDetail({ item, related }: ItemDetailProps) {
 
         <div className={`detail-hero${contentKind(item.category.metadataSchemaKey) === 'tool' ? ' detail-hero-tool' : ''}`}>
           <DetailMedia key={item.item.id} item={item} />
-          <ItemInformation item={item} />
+          <ItemInformation item={item} showPolicyLinks={contentKind(item.category.metadataSchemaKey) !== 'tool'} />
         </div>
 
         {contentKind(item.category.metadataSchemaKey) === 'asset' && <AssetPackPreview item={item} />}
