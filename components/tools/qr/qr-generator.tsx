@@ -7,6 +7,7 @@ import { DEFAULT_QR_DESIGN, QR_PALETTES, designContrast, type QrDesign } from '@
 import { downloadQrBlob, qrExportBlob, readQrImage, renderQr, type QrArtwork, type QrExportFormat } from '@/lib/tools/qr/render'
 import styles from './qr-generator.module.css'
 import { recordToolDownload } from '@/lib/catalog-metrics'
+import { ItemPolicyLinks } from '@/components/item-detail/shared/item-policy-links'
 
 type Preview = { key: string; artwork: QrArtwork; image: string }
 const templates: Array<{ name: string; changes: Partial<QrDesign> }> = [
@@ -184,6 +185,7 @@ export function QrGenerator({ itemId }: { itemId: string }) {
         </fieldset>
       </div>
 
+      <div className={styles.previewColumn}>
       <aside className={styles.previewPanel} aria-label="QR preview and downloads">
         <div className={styles.previewHeader}><span>YOUR QR CODE</span><span>STATIC · FREE</span></div>
         <div className={styles.preview} aria-busy={Boolean(content.payload && !current && !failed)}>
@@ -201,6 +203,8 @@ export function QrGenerator({ itemId }: { itemId: string }) {
         <div aria-live="polite">{error && <p className={styles.error} role="alert">{error}</p>}{notice && <p className={styles.hint}>{notice}</p>}</div>
         <p className={styles.footnote}>No signup. No watermark. Scan with your phone before printing. Transparent codes are checked on white; test the actual surface you’ll use.</p>
       </aside>
+      <ItemPolicyLinks />
+      </div>
     </div>
     <details className={styles.help}><summary>How to use your QR code</summary><ol><li>Choose a content type and enter the information you want to share.</li><li>Pick a style, add a logo or frame, and wait for the scan check.</li><li>Download PNG for screens, SVG for scalable artwork, or PDF for print.</li><li>Try the exported file with your phone at the final printed size.</li></ol><p>Static QR codes store the content itself. Changing a destination later means creating a new code. A linked page still needs to remain online. This tool does not create tracked redirects, host files or process payments.</p></details>
   </section>
