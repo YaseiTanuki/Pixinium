@@ -3,6 +3,7 @@
 .topline > span { display: flex; align-items: center; gap: 7px; font-weight: 650; color: #45614b; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .85fr); align-items: start; gap: 28px; }
 .editor { display: grid; gap: 24px; min-width: 0; }
+.previewColumn { min-width: 0; }
 .panel { min-width: 0; margin: 0; padding: 24px; background: #fffcf8; border: 1px solid var(--line, #ddcec1); border-radius: 18px; }
 .legend { padding: 0 10px; font-size: 17px; font-weight: 750; letter-spacing: -.3px; }
 .legend > span { margin-right: 9px; color: #ac343f; font-size: 11px; letter-spacing: 1px; }
@@ -67,5 +68,5 @@
 .help p { color: #776355; max-width: 85ch; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 1000px) { .layout { gap: 18px; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); } .panel, .previewPanel { padding: 18px; } .templates { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row { flex-wrap: wrap; } .row .field { flex-basis: 100px; } }
-@media (max-width: 740px) { .layout { grid-template-columns: 1fr; } .editor { display: contents; } .editor > .panel:first-child { order: 1; } .previewPanel { position: static; order: 2; } .editor > .panel:last-child { order: 3; } .topline { flex-direction: column; align-items: flex-start; gap: 6px; } .legend { font-size: 16px; } .preview { min-height: 240px; } .templates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .templates button { flex-direction: column; gap: 6px; } }
+@media (max-width: 740px) { .layout { grid-template-columns: 1fr; } .editor { display: contents; } .editor > .panel:first-child { order: 1; } .previewColumn { order: 2; } .editor > .panel:last-child { order: 3; } .topline { flex-direction: column; align-items: flex-start; gap: 6px; } .legend { font-size: 16px; } .preview { min-height: 240px; } .templates { grid-template-columns: repeat(3, minmax(0, 1fr)); } .templates button { flex-direction: column; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }

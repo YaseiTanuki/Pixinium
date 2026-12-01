@@ -176,9 +176,13 @@
   font-family: var(--font-display);
 }
 
-/* One immediate pending treatment for links, pagination and filters. */
+/* Acknowledge route clicks without replacing content before loading.tsx. */
 .page-surface { position: relative; }
-.route-pending-skeleton { display: none; }
+.navigation-progress { display: none; position: fixed; inset: 0 0 auto; height: 3px; z-index: 1000; pointer-events: none; overflow: hidden; background: #ac343f26; }
+html[data-navigation-effect='skeleton'] .navigation-progress { display: block; }
+.navigation-progress::after { content: ''; display: block; width: 40%; height: 100%; background: var(--red); animation: navigation-progress-slide 1.2s ease-in-out infinite; }
+@keyframes navigation-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@media (prefers-reduced-motion: reduce) { .navigation-progress::after { animation: none; width: 100%; } }
 .navigation-results { display: flow-root; min-width: 0; }
 /* Retain only the compact skeleton's height, rather than the previous page's
    full list, so pagination stays steady when the last page has fewer items. */
@@ -187,33 +191,8 @@ html[data-pagination-anchor='true'] { overflow-anchor: none; }
 .list-pending-skeleton { display: none; padding-top: 16px; }
 html:is([data-navigation-effect='list-skeleton'], [data-navigation-effect='pagination-skeleton']) [data-navigation-results] > .list-ready-content { display: none; }
 html:is([data-navigation-effect='list-skeleton'], [data-navigation-effect='pagination-skeleton']) [data-navigation-results] > .list-pending-skeleton { display: block; }
-html[data-navigation-effect='skeleton'] .page-surface:not([data-route-skeleton]):not(:has(.navigation-skeleton)) > :not(.route-pending-skeleton):not(.category-navigation) {
-  display: none;
-}
-html[data-navigation-effect='skeleton'] .page-surface:not([data-route-skeleton]):not(:has(.navigation-skeleton)) > .route-pending-skeleton {
-  display: block;
-  min-width: 0;
-  grid-column: 1 / -1;
-  pointer-events: none;
-}
-html[data-navigation-effect='skeleton'] .page-surface.catalog-layout > .route-pending-skeleton { grid-column: 2; grid-row: 1; padding: 24px 0 0 16px; }
-html[data-navigation-effect='skeleton'] .page-surface.catalog-layout > .category-navigation { grid-column: 1; grid-row: 1; }
-.route-skeleton-title, .route-skeleton-line, .route-skeleton-grid > span {
-  display: block;
-  background: #e8dfd8;
-  border-radius: 10px;
-}
-.route-skeleton-title { width: 42%; height: 32px; margin-bottom: 12px; }
-.route-skeleton-line { width: 64%; height: 14px; margin-bottom: 24px; }
-.route-skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.route-skeleton-grid > span { height: 160px; }
-@media (max-width: 800px) {
-  html[data-navigation-effect='skeleton'] .page-surface.catalog-layout > .route-pending-skeleton { grid-column: 1; grid-row: 2; padding: 20px 0 0; }
-}
 @media (max-width: 580px) {
   .navigation-results[data-pagination-stable] { min-height: 378px; }
-  .route-skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .route-skeleton-grid > span { height: 110px; }
 }
 
 .home-page a:focus-visible {

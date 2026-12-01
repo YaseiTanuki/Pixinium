@@ -1,8 +1,8 @@
-import Link from '@/components/navigation-link'
+import { ItemPolicyLinks } from './item-policy-links'
 import type { CatalogDetail } from '@/lib/entities/catalog'
 import { ItemActions } from './item-actions'
 
-export function ItemInformation({ item }: { item: CatalogDetail }) {
+export function ItemInformation({ item, showPolicyLinks = true }: { item: CatalogDetail; showPolicyLinks?: boolean }) {
   return (
     <section className="detail-copy" aria-labelledby="item-title">
       <p className="eyebrow"><span className="status-dot" />{item.category.name}</p>
@@ -18,7 +18,7 @@ export function ItemInformation({ item }: { item: CatalogDetail }) {
           ))}
         </dl>}
         <ItemActions item={item} />
-        <p className="detail-policy-note"><Link href="/policies/usage-rights">Check usage rights</Link><span aria-hidden="true"> · </span><Link href="/policies/contact#abuse-and-security-concerns">Report an issue</Link></p>
+        {showPolicyLinks && <ItemPolicyLinks />}
       </div>
     </section>
   )

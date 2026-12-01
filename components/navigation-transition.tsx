@@ -55,19 +55,13 @@ export function NavigationTransitionProvider({ children }: { children: ReactNode
     pending.current.delete(id)
     if (effect !== 'none') pending.current.set(id, effect)
     const navigating = pending.current.size > 0
-    const previousScroll = window.scrollY
-    const mainTop = main ? main.getBoundingClientRect().top + previousScroll : 0
     // The most recent active navigation owns feedback. Never layer effects.
     document.documentElement.dataset.navigating = String(navigating)
     const activeEffect = [...pending.current.values()].at(-1) ?? 'none'
     document.documentElement.dataset.navigationEffect = activeEffect
     main?.setAttribute('aria-busy', String(activeEffect === 'skeleton'))
     results?.setAttribute('aria-busy', String(activeEffect === 'list-skeleton' || activeEffect === 'pagination-skeleton'))
-    if (main && activeEffect === 'skeleton' && effect !== 'none') {
-      // The old content leaves layout entirely. Move a deep scroll position
-      // to the compact skeleton instead of leaving a tall blank region.
-      if (previousScroll > mainTop - 24) window.scrollTo({ top: Math.max(0, mainTop - 24), behavior: 'instant' })
-    } else if (!navigating) {
+    if (!navigating) {
       // Grids may have received new items while display:none. Measure them
       // synchronously on reveal so cards do not overlap for the first frame.
       window.dispatchEvent(new Event('pixinium:navigation-ready'))
@@ -110,6 +104,7 @@ export function NavigationTransitionProvider({ children }: { children: ReactNode
   }, [clearOptimisticPage])
   return <PendingContext.Provider value={report}>
     {children}
+    <div className="navigation-progress" aria-hidden="true" />
     <span ref={status} className="sr-only" role="status" aria-live="polite" aria-atomic="true" />
   </PendingContext.Provider>
 }
@@ -118,7 +113,7 @@ export function useNavigationStart() {
   const report = useContext(PendingContext)
   const id = useId()
   const start = useCallback((target: NavigationTarget) => {
-    // Set the skeleton in the click/submit handler, before Next starts work.
+    // Acknowledge the click immediately; the destination owns its skeleton.
     const feedback = navigationFeedback(target.from, target.to)
     report(id, feedback, target)
     return feedback
